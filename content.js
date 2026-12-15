@@ -386,6 +386,7 @@
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
     link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   };
   const svg = (name) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -452,6 +453,28 @@
       extra.innerHTML = ` &nbsp;|&nbsp; <a class="menubarseagreen" href="${escHtml(privacy.href)}" target="_blank" rel="noopener" title="${escHtml(privacy.desc)}">${escHtml(privacy.text)}</a>`;
       footerPrivacy.after(extra);
     }
+  }
+
+  // Sign in: one main Student button, with Faculty and Admin as small links underneath.
+  // The original three buttons are hidden (not removed) while the new look is on.
+  function reformatSignIn() {
+    const panel = document.querySelector(".login-panel");
+    if (!panel) return;
+    const href = (cls) => panel.querySelector(`a.login-btn.${cls}`)?.getAttribute("href");
+    const student = href("student");
+    if (!student) return;
+    const others = [["Faculty", href("faculty")], ["Admin", href("staff")]].filter(([, h]) => h);
+
+    const card = document.createElement("div");
+    card.className = "crsx-signin";
+    card.innerHTML = `
+      <h2 class="crsx-signin-title">Sign in to CRS</h2>
+      <p class="crsx-signin-sub">Use your UP Mail account</p>
+      <a class="crsx-signin-main" href="${escHtml(student)}">${svg("cap")}<span>Student login</span></a>
+      ${others.length ? `<p class="crsx-signin-alt">${others
+        .map(([label, h]) => `<a href="${escHtml(h)}">${label}</a>`)
+        .join('<span aria-hidden="true">&middot;</span>')}</p>` : ""}`;
+    panel.before(card);
   }
 
   // ---------- DOM enhancements (all reversible: they only add classes/elements) ----------
@@ -527,7 +550,10 @@
     // 6. Quick Links as icon tiles.
     try { reformatQuickLinks(); } catch (err) { console.warn("UPV-CRS-Redesign: quick links skipped", err); }
 
-    // 7. Nicer tab title
+    // 7. Sign-in card: Student first, Faculty / Admin as links.
+    try { reformatSignIn(); } catch (err) { console.warn("UPV-CRS-Redesign: sign-in skipped", err); }
+
+    // 8. Nicer tab title
     if (/^\s*UPV CRSIS\s*$/i.test(document.title)) originalTitle = document.title;
 
     apply();

@@ -468,66 +468,39 @@ html.crsx .crsx-contact dl {
 html.crsx .crsx-contact dt { margin: 0; color: var(--muted); }
 html.crsx .crsx-contact dd { margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
 
-/* ---------- Login panel ---------- */
+/* ---------- Sign-in card ---------- */
+/* The site's original three buttons stay in the page but are hidden while the new look is on. */
+.crsx-signin { display: none; }
 html.crsx .right-box-header { padding: 0 !important; margin: 0 0 20px !important; background: transparent !important; }
-html.crsx .login-panel {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 10px !important;
-  padding: 18px !important;
-  margin: 0 !important;
-  background: var(--surface) !important;
+html.crsx .login-panel { display: none !important; }
+html.crsx .crsx-signin {
+  display: block;
+  text-align: left;
+  padding: 20px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  width: auto !important;
 }
-html.crsx .login-panel::before {
-  content: "Sign in to CRS";
-  display: block;
-  font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
-  color: var(--muted);
-  margin: 2px 2px 4px;
+html.crsx .right-box h2.crsx-signin-title {
+  margin: 0 !important; font-size: 17px !important; font-weight: 700 !important;
+  letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important;
 }
-html.crsx a.login-btn {
-  display: flex !important;
-  align-items: center !important;
-  gap: 14px !important;
-  padding: 14px 16px !important;
-  margin: 0 !important;
-  border-radius: 12px !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  text-decoration: none !important;
-  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease !important;
-  width: auto !important;
-  height: auto !important;
+html.crsx .crsx-signin-sub { margin: 2px 0 16px !important; font-size: 13.5px !important; font-weight: 400 !important; color: var(--muted) !important; }
+html.crsx a.crsx-signin-main {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; border-radius: 10px;
+  background: var(--maroon); color: #fff !important;
+  font-size: 15.5px !important; font-weight: 600 !important;
+  text-decoration: none !important; transition: filter .12s ease;
 }
-html.crsx a.login-btn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 6px 18px rgba(0,0,0,.15) !important;
-  text-decoration: none !important;
+html.crsx a.crsx-signin-main:hover { filter: brightness(1.15); text-decoration: none !important; }
+html.crsx a.crsx-signin-main:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+html.crsx .crsx-signin-alt {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  margin: 14px 0 0 !important; font-size: 14px !important; color: var(--muted) !important;
 }
-html.crsx a.login-btn:focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
-html.crsx a.login-btn.student { background: var(--maroon) !important; }
-html.crsx a.login-btn.faculty { background: #b97b0c !important; }
-html.crsx a.login-btn.staff   { background: var(--green) !important; }
-html.crsx a.login-btn * { color: #fff !important; }
-html.crsx a.login-btn .icon {
-  width: 38px !important; height: 38px !important;
-  border-radius: 10px !important;
-  background: rgba(255,255,255,.16) !important;
-  display: grid !important; place-items: center !important;
-  flex: none; margin: 0 !important;
-}
-html.crsx a.login-btn .text { flex: 1; font-size: 15px !important; font-weight: 700 !important; }
-html.crsx a.login-btn .text * { font-size: inherit; }
-html.crsx a.login-btn .text small,
-html.crsx a.login-btn .text span,
-html.crsx a.login-btn .text p { font-size: 12.5px !important; font-weight: 400 !important; opacity: .85; margin: 0 !important; }
-html.crsx a.login-btn .arrow { opacity: .7; }
+html.crsx .crsx-signin-alt a { font-weight: 600; }
 
 /* ---------- Contact / Quick links card ---------- */
 html.crsx .right-box > table {
