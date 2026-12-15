@@ -1,7 +1,7 @@
 # UPV-CRS-Redesign
 
 A browser extension that gives the CRS home page (https://crs.upv.edu.ph/) a cleaner, modern look:
-sticky maroon header, announcement cards, an Academic Events calendar (with a List view), a clearer Contact Us card,
+the original UP banner, announcement cards, an Academic Events calendar (with a List view), a clearer Contact Us card,
 a tidy sign-in panel, light/dark themes, and a mobile-friendly layout.
 
 It only restyles the page in your own browser. It changes nothing on the server,
@@ -20,7 +20,7 @@ and it does not read, store, or send any data.
 
 ## Use
 - Click the extension icon to switch the new look on/off and pick Auto / Light / Dark.
-- The ☾ / ☀ button in the page header also toggles dark mode.
+- The round ☾ / ☀ button in the bottom-right corner also toggles dark mode.
 - Under Academic Events, switch between **Calendar** and **List**. Multi-day events are drawn as bars across the days they cover.
   Click a day to see its events. On phones, the bars become thin coloured lines.
 - The extension runs only on the CRS home page: `https://crs.upv.edu.ph/` and `https://crs.upv.edu.ph/index.jsp`.
@@ -28,7 +28,7 @@ and it does not read, store, or send any data.
 
 ## Files
 - `content.css`: all styling, scoped under `html.crsx`, so switching it off restores the original page
-- `content.js`: adds the header, marks announcement rows and event sub-rows, builds the events calendar, handles theme
+- `content.js`: adds the dark-mode button, marks announcement rows and event sub-rows, builds the events calendar, handles theme
 - `popup.html` / `popup.js`: on/off and theme settings
 
 ## Notes

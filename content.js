@@ -479,33 +479,26 @@
 
   // ---------- DOM enhancements (all reversible: they only add classes/elements) ----------
   function enhance() {
-    if (!document.body || document.querySelector(".crsx-header")) return;
+    if (!document.body || root.hasAttribute("data-crsx-ready")) return;
+    root.setAttribute("data-crsx-ready", "");
 
-    // 1. Replace the 2006-era image banner with a clean header.
-    const bannerRows = new Set();
+    // 1. Keep the original image banner, marking its rows so the layout CSS leaves them alone.
     document.querySelectorAll('img[src*="crsh_"]').forEach((img) => {
-      const tr = img.closest("tr");
-      if (tr) bannerRows.add(tr);
+      img.closest("tr")?.classList.add("crsx-banner");
     });
-    bannerRows.forEach((tr) => tr.classList.add("crsx-hidden"));
 
-    const header = document.createElement("header");
-    header.className = "crsx-header";
-    header.innerHTML = `
-      <div class="crsx-header-inner">
-        <div class="crsx-seal">UP</div>
-        <div class="crsx-brand">
-          <b>UP Visayas CRS</b>
-          <span>Computerized Registration System</span>
-        </div>
-        <div class="crsx-spacer"></div>
-        <button class="crsx-theme-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">\u263e</button>
-      </div>`;
-    header.querySelector(".crsx-theme-btn").addEventListener("click", () => {
+    // Dark-mode button, floating in the top-right corner.
+    const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "crsx-theme-btn";
+    themeBtn.title = "Toggle dark mode";
+    themeBtn.setAttribute("aria-label", "Toggle dark mode");
+    themeBtn.textContent = "\u263e";
+    themeBtn.addEventListener("click", () => {
       const next = resolvedTheme() === "dark" ? "light" : "dark";
       chrome.storage.sync.set({ theme: next });
     });
-    document.body.prepend(header);
+    document.body.append(themeBtn);
 
     // 2. Announcements: turn each bullet row into a card.
     document.querySelectorAll("table.announcement > tbody > tr").forEach((tr) => {

@@ -79,65 +79,43 @@ html.crsx hr {
 /* The page is wrapped in <center>; neutralise it. */
 html.crsx body > center { display: block; text-align: left; }
 
-/* ---------- Injected header ---------- */
-/* Hidden whenever the new look is off, so switching off fully restores the original page. */
-.crsx-header { display: none; }
-html.crsx header.crsx-header { display: block; }
-html.crsx .crsx-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--maroon);
-  color: #fff;
-  border-bottom: 3px solid var(--gold);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+/* ---------- Original image banner + floating dark-mode button (bottom-right) ---------- */
+/* The site's own banner stays. On narrow screens only the UP seals are kept, scaled to fit. */
+html.crsx tr.crsx-banner > td { padding: 0 !important; background-color: #fff !important; }
+html.crsx tr.crsx-banner > td.maintd1 { text-align: left !important; }
+html.crsx tr.crsx-banner > td.maintd2 { text-align: right !important; }
+html.crsx tr.crsx-banner img { display: inline-block; vertical-align: top; }
+@media (max-width: 760px) {
+  html.crsx tr.crsx-banner > td.maintd2 { display: none !important; }
+  html.crsx tr.crsx-banner img { max-width: 100%; height: auto; }
 }
-html.crsx .crsx-header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-html.crsx .crsx-seal {
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--maroon);
-  display: grid; place-items: center;
-  font-weight: 800; font-size: 15px; letter-spacing: .5px;
-  flex: none;
-}
-html.crsx .crsx-brand { display: flex; flex-direction: column; line-height: 1.2; }
-html.crsx .crsx-brand b { font-size: 17px; font-weight: 700; letter-spacing: .2px; }
-html.crsx .crsx-brand span { font-size: 12.5px; opacity: .8; }
-html.crsx .crsx-spacer { flex: 1; }
+
+.crsx-theme-btn { display: none; }
 html.crsx .crsx-theme-btn {
   all: unset;
-  cursor: pointer;
-  width: 36px; height: 36px;
-  border-radius: 10px;
+  position: fixed; bottom: 18px; right: 18px; z-index: 50;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, .12);
-  color: #fff;
-  font-size: 16px;
-  transition: background .15s;
+  width: 40px; height: 40px; border-radius: 50%;
+  cursor: pointer; font-size: 17px;
+  background: var(--maroon); color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  transition: filter .15s;
 }
-html.crsx .crsx-theme-btn:hover { background: rgba(255, 255, 255, .22); }
+html.crsx .crsx-theme-btn:hover { filter: brightness(1.2); }
+html.crsx .crsx-theme-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* Hide the old image banner rows (marked by content.js) */
+/* Hide rows marked by content.js */
 html.crsx .crsx-hidden { display: none !important; }
 
 /* ---------- Main layout ---------- */
 html.crsx table.crsistable {
   width: 100% !important;
-  max-width: 1200px !important;
-  margin: 0 auto !important;
+  margin: 0 !important;
   border-collapse: collapse !important;
-  background: transparent !important;
+  /* white behind the banner (125px images + 25px strip), page colour below it */
+  background: linear-gradient(#fff, #fff) top left / 100% 150px no-repeat !important;
 }
-html.crsx table.crsistable > tbody > tr > td { padding: 0 !important; background: transparent !important; }
+html.crsx table.crsistable > tbody > tr:not(.crsx-banner) > td { padding: 0 !important; background: transparent !important; }
 
 html.crsx .responsive-container {
   display: flex !important;
@@ -147,7 +125,8 @@ html.crsx .responsive-container {
   align-items: flex-start !important;
   box-sizing: border-box;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 1200px !important; /* the banner is full width; the content stays centred */
+  margin: 0 auto !important;
 }
 html.crsx .left-box {
   flex: 1 1 560px !important;
@@ -625,5 +604,4 @@ html.crsx table.crsx-data tr:nth-child(even) td { background: var(--surface-2) !
   html.crsx .right-box { flex: 1 1 100% !important; }
   html.crsx .left-box { flex: 1 1 100% !important; }
   html.crsx .responsive-container { padding: 18px 14px 32px !important; }
-  html.crsx .crsx-brand span { display: none; }
 }
