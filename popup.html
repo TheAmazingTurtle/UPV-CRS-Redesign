@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 260px; font: 14px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #1f1d1b; }
+  header { background: #7b1113; color: #fff; padding: 14px 16px; border-bottom: 3px solid #f3aa2c; }
+  header b { display: block; font-size: 15px; }
+  header span { font-size: 12px; opacity: .8; }
+  main { padding: 14px 16px 16px; display: grid; gap: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  label { font-weight: 600; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #f1ece7; border-radius: 10px; padding: 3px; }
+  .seg button { all: unset; text-align: center; padding: 6px 0; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; color: #7b1113; }
+  .switch { position: relative; display: inline-block; width: 40px; height: 22px; cursor: pointer; }
+  .switch input:focus-visible + .slider { outline: 2px solid #f3aa2c; outline-offset: 2px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #ccc; border-radius: 999px; cursor: pointer; transition: .15s; }
+  .slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; }
+  input:checked + .slider { background: #014421; }
+  input:checked + .slider::before { transform: translateX(18px); }
+  small { color: #6b6560; }
+</style>
+</head>
+<body>
+  <header><b>UPV-CRS-Redesign</b><span>crs.upv.edu.ph home page</span></header>
+  <main>
+    <div class="row">
+      <label for="enabled">New look</label>
+      <label class="switch" aria-label="New look"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+    </div>
+    <div>
+      <label>Theme</label>
+      <div class="seg" id="theme" style="margin-top:6px">
+        <button data-v="auto">Auto</button>
+        <button data-v="light">Light</button>
+        <button data-v="dark">Dark</button>
+      </div>
+    </div>
+    <small>Works only on the CRS home page. Changes apply instantly to open tabs.</small>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

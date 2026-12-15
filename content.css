@@ -1,0 +1,639 @@
+/* =========================================================
+   UPV-CRS-Redesign — everything is scoped under html.crsx,
+   so turning the extension off (removing the class) restores
+   the original page instantly.
+   ========================================================= */
+
+html.crsx {
+  --maroon: #7b1113;
+  --maroon-600: #8f1a1d;
+  --maroon-50: #fbf1f1;
+  --green: #014421;
+  --green-50: #eef6f1;
+  --gold: #f3aa2c;
+  --gold-50: #fef7ea;
+
+  --bg: #f4f2ef;
+  --surface: #ffffff;
+  --surface-2: #faf9f7;
+  --text: #1f1d1b;
+  --muted: #6b6560;
+  --border: #e6e1db;
+  --link: var(--maroon);
+  --shadow: 0 1px 2px rgba(30, 20, 10, .05), 0 4px 16px rgba(30, 20, 10, .06);
+  --radius: 14px;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+html.crsx[data-crsx-theme="dark"] {
+  --bg: #141212;
+  --surface: #1d1a1a;
+  --surface-2: #242020;
+  --text: #ece7e3;
+  --muted: #a39b95;
+  --border: #322c2b;
+  --link: #f08a8c;
+  --maroon-50: #2a1819;
+  --green-50: #15241c;
+  --gold-50: #2a2216;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html.crsx,
+html.crsx body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font) !important;
+  margin: 0 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.crsx body,
+html.crsx body td,
+html.crsx body th,
+html.crsx body span,
+html.crsx body p,
+html.crsx body div,
+html.crsx body font,
+html.crsx body li {
+  font-family: var(--font) !important;
+}
+
+html.crsx body font { color: inherit; }
+
+html.crsx a { color: var(--link) !important; text-decoration: none !important; }
+html.crsx a:hover { text-decoration: underline !important; }
+html.crsx a u { text-decoration: none !important; }
+
+html.crsx hr {
+  border: 0 !important;
+  height: 1px !important;
+  background: var(--border) !important;
+  color: var(--border) !important;
+  margin: 10px 0 16px !important;
+}
+
+/* The page is wrapped in <center>; neutralise it. */
+html.crsx body > center { display: block; text-align: left; }
+
+/* ---------- Injected header ---------- */
+/* Hidden whenever the new look is off, so switching off fully restores the original page. */
+.crsx-header { display: none; }
+html.crsx header.crsx-header { display: block; }
+html.crsx .crsx-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--maroon);
+  color: #fff;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+}
+html.crsx .crsx-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+html.crsx .crsx-seal {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--maroon);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 15px; letter-spacing: .5px;
+  flex: none;
+}
+html.crsx .crsx-brand { display: flex; flex-direction: column; line-height: 1.2; }
+html.crsx .crsx-brand b { font-size: 17px; font-weight: 700; letter-spacing: .2px; }
+html.crsx .crsx-brand span { font-size: 12.5px; opacity: .8; }
+html.crsx .crsx-spacer { flex: 1; }
+html.crsx .crsx-theme-btn {
+  all: unset;
+  cursor: pointer;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 16px;
+  transition: background .15s;
+}
+html.crsx .crsx-theme-btn:hover { background: rgba(255, 255, 255, .22); }
+
+/* Hide the old image banner rows (marked by content.js) */
+html.crsx .crsx-hidden { display: none !important; }
+
+/* ---------- Main layout ---------- */
+html.crsx table.crsistable {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  border-collapse: collapse !important;
+  background: transparent !important;
+}
+html.crsx table.crsistable > tbody > tr > td { padding: 0 !important; background: transparent !important; }
+
+html.crsx .responsive-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 24px !important;
+  padding: 28px 24px 40px !important;
+  align-items: flex-start !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+}
+html.crsx .left-box {
+  flex: 1 1 560px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html.crsx .right-box {
+  flex: 0 1 360px !important;
+  width: auto !important;
+  min-width: 280px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  /* Not sticky: it is taller than most screens, and sticking made Quick Links unreachable until the page ended. */
+}
+
+/* Kill the legacy font classes' sizing so text is readable */
+html.crsx [class^="label"],
+html.crsx [class*=" label"] {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: inherit !important;
+  background: transparent !important;
+}
+
+/* ---------- Section headings ---------- */
+html.crsx .left-box h2,
+html.crsx .right-box h2 {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 0 0 4px !important;
+  display: flex; align-items: center; gap: 10px;
+}
+html.crsx .left-box h2 i,
+html.crsx .right-box h2 i {
+  font-size: 15px !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .left-box h2 i,
+html.crsx[data-crsx-theme="dark"] .right-box h2 i { color: var(--gold) !important; }
+
+/* Card wrapper for each left-side section */
+html.crsx .left-box > table,
+html.crsx .left-box > table > tbody,
+html.crsx .left-box > table > tbody > tr,
+html.crsx .left-box > table > tbody > tr > td {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* ---------- Announcements ---------- */
+html.crsx table.announcement,
+html.crsx table.announcement > tbody { display: block !important; width: 100% !important; }
+
+html.crsx table.announcement > tbody > tr {
+  display: flex !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+html.crsx table.announcement > tbody > tr > td { display: block !important; padding: 0 !important; }
+html.crsx table.announcement > tbody > tr > td[colspan] { width: 100% !important; }
+html.crsx table.announcement > tbody > tr > td[colspan] h2 { margin-top: 8px !important; }
+
+/* Each announcement: bullet icon + date, title and text. A plain list, no cards. */
+html.crsx table.announcement > tbody > tr.crsx-item { gap: 14px; margin: 0 !important; }
+html.crsx table.announcement > tbody > tr.crsx-item > td:first-child {
+  flex: none; width: 28px !important; padding-top: 4px !important; text-align: center;
+}
+html.crsx table.announcement > tbody > tr.crsx-item > td:first-child i {
+  margin: 0 !important; font-size: 22px !important; color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] table.announcement > tbody > tr.crsx-item > td:first-child i { color: var(--gold) !important; }
+html.crsx table.announcement > tbody > tr.crsx-item > td:last-child { flex: 1; min-width: 0; width: auto !important; }
+
+/* date */
+html.crsx .labelleftbrown7B {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .labelleftbrown7B { color: #f3b3b4 !important; }
+
+/* title */
+html.crsx .labelleftmaroon10B {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .labelleftmaroon10B { color: var(--link) !important; }
+
+/* highlighted dates in the body */
+html.crsx .labelcentergreen8B { font-weight: 700 !important; color: var(--green) !important; }
+html.crsx[data-crsx-theme="dark"] .labelcentergreen8B { color: #7fd3a5 !important; }
+
+html.crsx table.announcement td.labelleftblack8B { color: var(--text) !important; }
+html.crsx table.announcement p { margin: 8px 0 !important; }
+html.crsx table.announcement hr { margin: 8px 0 12px !important; }
+
+/* ---------- Academic Events table ---------- */
+html.crsx table.events-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-top: 8px !important;
+}
+html.crsx table.events-table thead th {
+  background: var(--maroon) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  text-align: left !important;
+  padding: 12px 18px !important;
+  border: 0 !important;
+}
+html.crsx table.events-table tbody td {
+  padding: 10px 18px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border) !important;
+  background: transparent !important;
+  vertical-align: top;
+}
+html.crsx table.events-table tbody td:last-child {
+  white-space: nowrap;
+  color: var(--muted) !important;
+  font-variant-numeric: tabular-nums;
+  width: 1%;
+}
+/* Main event rows (e.g. "Registration for First Semester") */
+html.crsx table.events-table tbody tr.crsx-main td {
+  background: var(--surface-2) !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+  padding-top: 14px !important;
+}
+/* Sub rows (First Year, Second Year …) */
+html.crsx table.events-table tbody tr.crsx-sub td:first-child { padding-left: 38px !important; position: relative; }
+html.crsx table.events-table tbody tr.crsx-sub td:first-child::before {
+  content: "";
+  position: absolute; left: 22px; top: 50%;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  transform: translateY(-50%);
+}
+html.crsx table.events-table tbody tr:hover td { background: var(--gold-50) !important; }
+
+/* ---------- Academic Events calendar ---------- */
+.crsx-cal { display: none; }
+html.crsx .crsx-cal { display: block; margin-top: 8px; }
+html.crsx .crsx-indent { display: none; }
+
+/* Calendar view hides the table; List view hides the calendar grid. */
+html.crsx[data-crsx-view="calendar"] table.events-table { display: none !important; }
+html.crsx[data-crsx-view="list"] .crsx-cal-body,
+html.crsx[data-crsx-view="list"] .crsx-cal-nav { display: none; }
+html.crsx[data-crsx-view="list"] .crsx-cal-bar { justify-content: flex-end; }
+
+html.crsx .crsx-cal {
+  --k-deadline: #9b1c1f;
+  --k-reg: #1f7a4a;
+  --k-exam: #f3aa2c;  --k-exam-text: #3a2600;
+  --k-other: #4a6ea8;
+  --num-h: 32px;   /* room for the day number above the bars */
+  --lane-h: 20px;  /* height of one event bar */
+}
+
+html.crsx .crsx-cal-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 10px;
+}
+html.crsx .crsx-cal-nav { display: flex; align-items: center; gap: 6px; }
+html.crsx .crsx-cal-title { font-size: 16px; font-weight: 700; min-width: 150px; text-align: center; color: var(--text); }
+
+html.crsx .crsx-cal button { font: inherit; color: inherit; cursor: pointer; }
+html.crsx .crsx-cal-btn {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  height: 32px; min-width: 32px; padding: 0 10px; font-size: 14px; line-height: 1;
+}
+html.crsx .crsx-cal-prev, html.crsx .crsx-cal-next { font-size: 18px; padding: 0; }
+html.crsx .crsx-cal-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--muted); }
+html.crsx .crsx-cal-btn:disabled { opacity: .35; cursor: default; }
+
+html.crsx .crsx-cal-views {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 3px; gap: 2px;
+}
+html.crsx .crsx-cal-view {
+  background: transparent; border: 0; border-radius: 7px; padding: 5px 12px; font-size: 13px; color: var(--muted);
+}
+html.crsx .crsx-cal-view[aria-pressed="true"] {
+  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+html.crsx .crsx-cal-body {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+html.crsx .crsx-cal-head,
+html.crsx .crsx-wk-days,
+html.crsx .crsx-wk-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+html.crsx .crsx-cal-head { background: var(--maroon); }
+html.crsx .crsx-cal-wd {
+  padding: 10px 0; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  color: #fff; text-align: center;
+}
+
+/* One week = day cells underneath, event bars layered on top (same grid area). */
+html.crsx .crsx-wk { display: grid; min-height: 96px; border-top: 1px solid var(--border); }
+html.crsx .crsx-wk > * { grid-area: 1 / 1; }
+
+html.crsx .crsx-cal-day {
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 5px 0 0; background: transparent;
+  border: 0; border-left: 1px solid var(--border); border-radius: 0;
+}
+html.crsx .crsx-cal-day:first-child { border-left: 0; }
+html.crsx .crsx-cal-day:hover { background: var(--surface-2); }
+html.crsx .crsx-cal-day.out { background: var(--surface-2); }
+html.crsx .crsx-cal-day.out .crsx-cal-num { opacity: .45; }
+/* Selected day: filled maroon cell with a white number (today's circle flips to white with a maroon number). */
+html.crsx .crsx-cal-day.sel,
+html.crsx .crsx-cal-day.sel:hover { background: var(--maroon); }
+html.crsx .crsx-cal-day.sel .crsx-cal-num { color: #fff; opacity: 1; }
+html.crsx .crsx-cal-day.sel.today .crsx-cal-num { background: #fff; color: var(--maroon); }
+html.crsx .crsx-cal-day:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+html.crsx .crsx-cal-num {
+  font-size: 13px; font-weight: 600; width: 24px; height: 24px; line-height: 24px;
+  text-align: center; border-radius: 50%; font-variant-numeric: tabular-nums;
+}
+html.crsx .crsx-cal-day.today .crsx-cal-num { background: var(--maroon); color: #fff; }
+
+html.crsx .crsx-wk-bars {
+  grid-template-rows: var(--num-h);
+  grid-auto-rows: var(--lane-h);
+  row-gap: 3px;
+  align-content: start;
+  padding-bottom: 8px;
+  pointer-events: none; /* clicks fall through to the day underneath */
+}
+html.crsx .crsx-bar {
+  min-width: 0; margin: 0 4px; padding: 0 7px;
+  border-radius: 5px; font-size: 11.5px; line-height: var(--lane-h); font-weight: 600; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Bars that run on from the previous week / into the next week. */
+html.crsx .crsx-bar.cont-l { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+html.crsx .crsx-bar.cont-r {
+  margin-right: 0; border-radius: 5px 0 0 5px; padding-right: 12px;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+}
+html.crsx .crsx-bar.cont-l.cont-r { border-radius: 0; }
+html.crsx .crsx-bar.past { opacity: .5; }
+html.crsx .crsx-bar.k-deadline { background: var(--k-deadline); }
+html.crsx .crsx-bar.k-reg      { background: var(--k-reg); }
+html.crsx .crsx-bar.k-exam     { background: var(--k-exam); color: var(--k-exam-text); }
+html.crsx .crsx-bar.k-other    { background: var(--k-other); }
+html.crsx .crsx-more { font-size: 11px; line-height: var(--lane-h); color: var(--muted); padding-left: 8px; font-weight: 600; }
+
+html.crsx .crsx-dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; }
+html.crsx .crsx-dot.k-deadline { background: var(--k-deadline); }
+html.crsx .crsx-dot.k-reg      { background: var(--k-reg); }
+html.crsx .crsx-dot.k-exam     { background: var(--k-exam); }
+html.crsx .crsx-dot.k-other    { background: var(--k-other); }
+
+html.crsx .crsx-cal-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 14px;
+  border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+}
+html.crsx .crsx-cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+html.crsx .crsx-cal-detail { padding: 14px 16px 16px; border-top: 1px solid var(--border); background: var(--surface-2); }
+html.crsx .crsx-cal-detail h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--text); }
+html.crsx .crsx-cal-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+html.crsx .crsx-cal-detail li { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 0; }
+html.crsx .crsx-cal-detail li .crsx-dot { margin-top: 6px; }
+html.crsx .crsx-cal-detail li div { display: flex; flex-direction: column; min-width: 0; }
+html.crsx .crsx-cal-detail li small { font-size: 12px; color: var(--muted); }
+html.crsx .crsx-cal-detail li b { font-size: 14px; color: var(--text); }
+html.crsx .crsx-cal-detail li span { font-size: 13px; color: var(--muted); }
+html.crsx .crsx-cal-empty { margin: 0; color: var(--muted); font-size: 14px; }
+html.crsx .crsx-cal-empty b { color: var(--text); }
+
+/* Phones: bars become thin coloured lines (still spanning the days); tap a day to read its events below. */
+@media (max-width: 640px) {
+  html.crsx .crsx-cal { --num-h: 30px; --lane-h: 6px; }
+  html.crsx .crsx-wk { min-height: 62px; }
+  html.crsx .crsx-wk-bars { row-gap: 2px; }
+  html.crsx .crsx-cal-wd { letter-spacing: 0; }
+  html.crsx .crsx-bar { margin: 0 2px; padding: 0; font-size: 0; border-radius: 3px; }
+  html.crsx .crsx-bar.cont-r { padding: 0; clip-path: none; }
+  html.crsx .crsx-more { display: none; }
+  html.crsx .crsx-cal-title { min-width: 0; font-size: 15px; }
+}
+
+/* ---------- Contact Us (labelled lines) ---------- */
+.crsx-contact { display: none; }
+html.crsx .crsx-contact { display: block; }
+html.crsx .crsx-contact-orig { display: none; }
+html.crsx .crsx-contact p { margin: 0 0 10px !important; }
+html.crsx .crsx-contact dl {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 12px; padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+}
+html.crsx .crsx-contact dt { margin: 0; color: var(--muted); }
+html.crsx .crsx-contact dd { margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- Login panel ---------- */
+html.crsx .right-box-header { padding: 0 !important; margin: 0 0 20px !important; background: transparent !important; }
+html.crsx .login-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 18px !important;
+  margin: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: auto !important;
+}
+html.crsx .login-panel::before {
+  content: "Sign in to CRS";
+  display: block;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted);
+  margin: 2px 2px 4px;
+}
+html.crsx a.login-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease !important;
+  width: auto !important;
+  height: auto !important;
+}
+html.crsx a.login-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,.15) !important;
+  text-decoration: none !important;
+}
+html.crsx a.login-btn:focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+html.crsx a.login-btn.student { background: var(--maroon) !important; }
+html.crsx a.login-btn.faculty { background: #b97b0c !important; }
+html.crsx a.login-btn.staff   { background: var(--green) !important; }
+html.crsx a.login-btn * { color: #fff !important; }
+html.crsx a.login-btn .icon {
+  width: 38px !important; height: 38px !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.16) !important;
+  display: grid !important; place-items: center !important;
+  flex: none; margin: 0 !important;
+}
+html.crsx a.login-btn .text { flex: 1; font-size: 15px !important; font-weight: 700 !important; }
+html.crsx a.login-btn .text * { font-size: inherit; }
+html.crsx a.login-btn .text small,
+html.crsx a.login-btn .text span,
+html.crsx a.login-btn .text p { font-size: 12.5px !important; font-weight: 400 !important; opacity: .85; margin: 0 !important; }
+html.crsx a.login-btn .arrow { opacity: .7; }
+
+/* ---------- Contact / Quick links card ---------- */
+html.crsx .right-box > table {
+  width: 100% !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow);
+  border-collapse: separate !important;
+  overflow: hidden;
+}
+html.crsx .right-box > table td { padding: 0 !important; }
+html.crsx .right-box .crsistext {
+  display: block !important;
+  padding: 18px 20px !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: var(--muted) !important;
+}
+html.crsx .right-box .crsistext h2 { margin-top: 6px !important; }
+html.crsx .right-box .crsistext p { margin: 6px 0 14px !important; }
+html.crsx .right-box .crsistext b,
+html.crsx .right-box .crsistext strong { color: var(--text) !important; }
+html.crsx .right-box .crsistext a,
+html.crsx .right-box [class^="menubar"] { font-size: inherit !important; font-weight: 600 !important; }
+
+/* ---------- Footer ---------- */
+html.crsx #footer_shadow {
+  width: 100% !important;
+  background: var(--surface) !important;
+  border-top: 1px solid var(--border) !important;
+  margin-top: 0 !important;
+}
+html.crsx #footer_shadow td {
+  padding: 22px 24px !important;
+  text-align: center !important;
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  background: transparent !important;
+}
+html.crsx #footer_shadow * { font-size: 12.5px !important; color: var(--muted) !important; background: transparent !important; }
+html.crsx #footer_shadow a { color: var(--link) !important; font-weight: 600; }
+
+/* ---------- Generic rules for inner pages (after login) ---------- */
+html.crsx input[type="text"],
+html.crsx input[type="password"],
+html.crsx input[type="email"],
+html.crsx input[type="number"],
+html.crsx input[type="date"],
+html.crsx select,
+html.crsx textarea {
+  font-family: var(--font) !important;
+  font-size: 14px !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  outline: none !important;
+  transition: border-color .12s, box-shadow .12s;
+}
+html.crsx input:focus,
+html.crsx select:focus,
+html.crsx textarea:focus {
+  border-color: var(--maroon) !important;
+  box-shadow: 0 0 0 3px rgba(123, 17, 19, .15) !important;
+}
+html.crsx input[type="submit"],
+html.crsx input[type="button"],
+html.crsx input[type="reset"],
+html.crsx button:not([class*="crsx-"]) {
+  font-family: var(--font) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 8px 18px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--maroon) !important;
+  color: #fff !important;
+  cursor: pointer;
+  transition: filter .12s;
+}
+html.crsx input[type="submit"]:hover,
+html.crsx input[type="button"]:hover,
+html.crsx button:not([class*="crsx-"]):hover { filter: brightness(1.12); }
+
+/* Data tables on inner pages: anything with header cells gets zebra rows */
+html.crsx table.crsx-data {
+  border-collapse: collapse !important;
+  background: var(--surface) !important;
+  border-radius: 10px;
+  overflow: hidden;
+}
+html.crsx table.crsx-data th {
+  background: var(--maroon) !important;
+  color: #fff !important;
+  padding: 8px 12px !important;
+  text-align: left;
+}
+html.crsx table.crsx-data td { padding: 8px 12px !important; border-bottom: 1px solid var(--border) !important; }
+html.crsx table.crsx-data tr:nth-child(even) td { background: var(--surface-2) !important; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  html.crsx .right-box { flex: 1 1 100% !important; }
+  html.crsx .left-box { flex: 1 1 100% !important; }
+  html.crsx .responsive-container { padding: 18px 14px 32px !important; }
+  html.crsx .crsx-brand span { display: none; }
+}
