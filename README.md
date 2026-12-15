@@ -2,7 +2,7 @@
 
 A browser extension that gives the CRS home page (https://crs.upv.edu.ph/) a cleaner, modern look:
 the original UP banner, a simple announcement list, a one-button sign-in card, Quick Links tiles, an Academic Events calendar (with a List view), a clearer Contact Us card,
-a tidy sign-in panel, light/dark themes, and a mobile-friendly layout.
+light/dark themes, and a mobile-friendly layout.
 
 It only restyles the page in your own browser. It changes nothing on the server,
 and it does not read, store, or send any data.
