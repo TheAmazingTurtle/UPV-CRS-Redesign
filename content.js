@@ -6,7 +6,7 @@
   if (location.hostname !== "crs.upv.edu.ph" || !["/", "/index.jsp"].includes(location.pathname)) return;
 
   const root = document.documentElement;
-  const DEFAULTS = { enabled: true, theme: "auto", view: "calendar" }; // theme: auto | light | dark; view: calendar | list
+  const DEFAULTS = { enabled: true, theme: "auto" }; // theme: auto | light | dark
   let settings = { ...DEFAULTS };
   let originalTitle = null; // set once the page loads, if the title gets shortened
   const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -22,13 +22,9 @@
   function apply() {
     root.classList.toggle("crsx", !!settings.enabled);
     root.setAttribute("data-crsx-theme", resolvedTheme());
-    root.setAttribute("data-crsx-view", settings.view === "list" ? "list" : "calendar");
     const btn = document.querySelector(".crsx-theme-btn");
     if (btn) btn.textContent = resolvedTheme() === "dark" ? "\u2600" : "\u263e";
     if (originalTitle !== null) document.title = settings.enabled ? "UPV CRS" : originalTitle;
-    document.querySelectorAll(".crsx-cal-views button").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.view === settings.view));
-    });
   }
 
   chrome.storage.sync.get(DEFAULTS, (s) => { settings = { ...DEFAULTS, ...s }; apply(); });
@@ -39,304 +35,8 @@
   });
   media.addEventListener("change", apply);
 
-  // ---------- Academic events → calendar ----------
-  const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-  const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  const DAY_MS = 86400000;
-  const KINDS = [
-    ["deadline", "Deadline"],
-    ["reg", "Registration"],
-    ["exam", "Exams"],
-    ["other", "Other"],
-  ];
-
-  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const escHtml = (s) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
   const clean = (s) => s.replace(/[\s\u00a0]+/g, " ").trim();
-
-  function kindOf(text) {
-    if (/deadline/i.test(text)) return "deadline";
-    if (/exam/i.test(text)) return "exam";
-    if (/registration/i.test(text)) return "reg";
-    return null;
-  }
-
-  // Dates on the page have no year ("Mon, 10 Aug"), except where they cross into the next one.
-  // Use the academic year named in the table ("AY 2026-2027"): Aug–Dec fall in the first year,
-  // Jan–Jul in the second.
-  function academicStartYear(text) {
-    const m = text.match(/AY\s*(\d{4})\s*-\s*\d{4}/i);
-    if (m) return +m[1];
-    const now = new Date();
-    return now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
-  }
-
-  function parseRanges(text, ay) {
-    const ranges = [];
-    for (const seg of text.split(";")) {
-      const dates = [];
-      const re = /(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?(?:,?\s+(\d{4}))?/g;
-      let m;
-      while ((m = re.exec(seg))) {
-        const mon = MONTHS[m[2].toLowerCase()];
-        if (mon === undefined) continue;
-        const year = m[3] ? +m[3] : mon >= 7 ? ay : ay + 1;
-        dates.push(new Date(year, mon, +m[1]));
-      }
-      if (!dates.length) continue;
-      const start = dates[0];
-      let end = dates[dates.length - 1];
-      if (end < start) end = start;
-      ranges.push({ start, end });
-    }
-    return ranges;
-  }
-
-  function readEvents(table) {
-    const ay = academicStartYear(table.textContent);
-    const events = [];
-    let parent = null;
-    table.querySelectorAll("tbody tr").forEach((tr) => {
-      if (tr.cells.length < 2) return;
-      const name = clean(tr.cells[0].textContent);
-      const when = clean(tr.cells[1].textContent);
-      if (!name) return;
-      const sub = tr.classList.contains("crsx-sub");
-      const ranges = parseRanges(when, ay);
-      if (!ranges.length) return;
-      const ev = {
-        name,
-        when,
-        ranges,
-        parent: sub && parent ? parent.name : null,
-        kind: kindOf(name) || (sub && parent ? parent.kind : null) || "other",
-      };
-      if (!sub) parent = ev;
-      events.push(ev);
-    });
-    return events;
-  }
-
-  function buildCalendar(table) {
-    const events = readEvents(table);
-    if (!events.length) return;
-
-    // date key -> [{ ev, multi }]
-    const byDay = new Map();
-    let min = null;
-    let max = null;
-    for (const ev of events) {
-      for (const r of ev.ranges) {
-        const multi = r.end - r.start > 0;
-        for (let t = r.start.getTime(), n = 0; t <= r.end.getTime() && n < 400; t += DAY_MS, n++) {
-          const d = new Date(t);
-          const key = ymd(d);
-          if (!byDay.has(key)) byDay.set(key, []);
-          byDay.get(key).push({ ev, multi });
-        }
-        if (!min || r.start < min) min = r.start;
-        if (!max || r.end > max) max = r.end;
-      }
-    }
-    // Single-day items first, so short deadlines aren't buried under week-long ranges.
-    byDay.forEach((list) => list.sort((a, b) => a.multi - b.multi));
-
-    const today = startOfDay(new Date());
-    const minMonth = new Date(min.getFullYear(), min.getMonth(), 1);
-    const maxMonth = new Date(max.getFullYear(), max.getMonth(), 1);
-    let month = new Date(today.getFullYear(), today.getMonth(), 1);
-    if (month < minMonth) month = minMonth;
-    if (month > maxMonth) month = maxMonth;
-    let selected = today.getMonth() === month.getMonth() && today.getFullYear() === month.getFullYear()
-      ? today
-      : firstEventDay(month) || month;
-
-    function firstEventDay(m) {
-      const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-      for (let i = 1; i <= days; i++) {
-        const d = new Date(m.getFullYear(), m.getMonth(), i);
-        if (byDay.has(ymd(d))) return d;
-      }
-      return null;
-    }
-
-    const cal = document.createElement("section");
-    cal.className = "crsx-cal";
-    cal.setAttribute("aria-label", "Academic events calendar");
-    cal.innerHTML = `
-      <div class="crsx-cal-bar">
-        <div class="crsx-cal-nav">
-          <button type="button" class="crsx-cal-btn crsx-cal-prev" aria-label="Previous month">\u2039</button>
-          <b class="crsx-cal-title" aria-live="polite"></b>
-          <button type="button" class="crsx-cal-btn crsx-cal-next" aria-label="Next month">\u203a</button>
-          <button type="button" class="crsx-cal-btn crsx-cal-today">Today</button>
-        </div>
-        <div class="crsx-cal-views" role="group" aria-label="View">
-          <button type="button" class="crsx-cal-view" data-view="calendar">Calendar</button>
-          <button type="button" class="crsx-cal-view" data-view="list">List</button>
-        </div>
-      </div>
-      <div class="crsx-cal-body">
-        <div class="crsx-cal-grid"></div>
-        <div class="crsx-cal-legend">${KINDS.map(([k, label]) => `<span><i class="crsx-dot k-${k}"></i>${label}</span>`).join("")}</div>
-        <div class="crsx-cal-detail" aria-live="polite"></div>
-      </div>`;
-
-    const grid = cal.querySelector(".crsx-cal-grid");
-    const title = cal.querySelector(".crsx-cal-title");
-    const detail = cal.querySelector(".crsx-cal-detail");
-    const prev = cal.querySelector(".crsx-cal-prev");
-    const next = cal.querySelector(".crsx-cal-next");
-
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    const shortName = (ev) => (ev.parent ? ev.name : ev.name.replace(/,?\s*AY\s*\d{4}\s*-\s*\d{4}/i, ""));
-    const fullName = (ev) => (ev.parent ? `${ev.parent} \u00b7 ${ev.name}` : ev.name);
-
-    const MAX_LANES = 3; // bars per week row before "+N more"
-    const dayDiff = (a, b) => Math.round((b - a) / DAY_MS);
-
-    // Cut each event range into one bar per week it touches, then stack the bars in lanes
-    // (longest first) so they don't overlap.
-    function weekBars(wStart) {
-      const wEnd = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + 6);
-      const segs = [];
-      events.forEach((ev, order) => ev.ranges.forEach((r) => {
-        if (r.end < wStart || r.start > wEnd) return;
-        const s = r.start < wStart ? wStart : r.start;
-        const e = r.end > wEnd ? wEnd : r.end;
-        segs.push({
-          ev, order,
-          col: dayDiff(wStart, s),
-          len: dayDiff(s, e) + 1,
-          contL: r.start < wStart,
-          contR: r.end > wEnd,
-          past: r.end < today,
-        });
-      }));
-      segs.sort((a, b) => a.col - b.col || b.len - a.len || a.order - b.order);
-
-      const lanes = [];
-      const placed = [];
-      const hidden = [0, 0, 0, 0, 0, 0, 0];
-      for (const sg of segs) {
-        const cols = [...Array(sg.len).keys()].map((i) => sg.col + i);
-        let lane = 0;
-        while (lanes[lane] && cols.some((c) => lanes[lane][c])) lane++;
-        if (lane >= MAX_LANES) { cols.forEach((c) => hidden[c]++); continue; }
-        lanes[lane] = lanes[lane] || Array(7).fill(false);
-        cols.forEach((c) => { lanes[lane][c] = true; });
-        placed.push({ ...sg, lane });
-      }
-      return { placed, hidden };
-    }
-
-    function renderGrid() {
-      title.textContent = `${MONTH_NAMES[month.getMonth()]} ${month.getFullYear()}`;
-      prev.disabled = month <= minMonth;
-      next.disabled = month >= maxMonth;
-
-      const first = new Date(month.getFullYear(), month.getMonth(), 1);
-      const gridStart = new Date(first.getFullYear(), first.getMonth(), 1 - first.getDay()); // weeks start on Sunday
-      const weeks = Math.ceil((first.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7);
-
-      let html = `<div class="crsx-cal-head">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-        .map((d) => `<div class="crsx-cal-wd">${d}</div>`).join("")}</div>`;
-
-      for (let w = 0; w < weeks; w++) {
-        const wStart = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + w * 7);
-        let days = "";
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(wStart.getFullYear(), wStart.getMonth(), wStart.getDate() + i);
-          const key = ymd(d);
-          const count = (byDay.get(key) || []).length;
-          const cls = ["crsx-cal-day"];
-          if (d.getMonth() !== month.getMonth()) cls.push("out");
-          if (key === ymd(today)) cls.push("today");
-          if (key === ymd(selected)) cls.push("sel");
-          const label = `${d.toDateString()}${count ? `, ${count} event${count > 1 ? "s" : ""}` : ""}`;
-          days += `<button type="button" class="${cls.join(" ")}" data-date="${key}" aria-label="${esc(label)}"><span class="crsx-cal-num">${d.getDate()}</span></button>`;
-        }
-
-        const { placed, hidden } = weekBars(wStart);
-        const bars = placed.map((b) => {
-          const cls = ["crsx-bar", `k-${b.ev.kind}`];
-          if (b.contL) cls.push("cont-l");
-          if (b.contR) cls.push("cont-r");
-          if (b.past) cls.push("past");
-          return `<span class="${cls.join(" ")}" style="grid-column:${b.col + 1} / span ${b.len};grid-row:${b.lane + 2}" title="${esc(fullName(b.ev))}">${esc(shortName(b.ev))}</span>`;
-        }).join("") + hidden.map((n, c) => (n
-          ? `<span class="crsx-more" style="grid-column:${c + 1};grid-row:${MAX_LANES + 2}">+${n} more</span>`
-          : "")).join("");
-
-        html += `<div class="crsx-wk"><div class="crsx-wk-days">${days}</div><div class="crsx-wk-bars" aria-hidden="true">${bars}</div></div>`;
-      }
-      grid.innerHTML = html;
-    }
-
-    function renderDetail() {
-      const items = byDay.get(ymd(selected)) || [];
-      const heading = selected.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      let body;
-      if (items.length) {
-        body = `<ul>${items.map(({ ev }) => `
-          <li><i class="crsx-dot k-${ev.kind}"></i>
-            <div>${ev.parent ? `<small>${esc(ev.parent)}</small>` : ""}<b>${esc(ev.name)}</b><span>${esc(ev.when)}</span></div>
-          </li>`).join("")}</ul>`;
-      } else {
-        const upcoming = events
-          .map((ev) => ({ ev, start: ev.ranges.find((r) => r.end >= selected)?.start }))
-          .filter((x) => x.start)
-          .sort((a, b) => a.start - b.start)[0];
-        body = `<p class="crsx-cal-empty">No events on this day.${upcoming
-          ? ` Next: <b>${esc(fullName(upcoming.ev))}</b> (${esc(upcoming.ev.when)}).` : ""}</p>`;
-      }
-      detail.innerHTML = `<h3>${esc(heading)}</h3>${body}`;
-    }
-
-    function render() { renderGrid(); renderDetail(); }
-
-    function goMonth(delta) {
-      month = new Date(month.getFullYear(), month.getMonth() + delta, 1);
-      selected = firstEventDay(month) || month;
-      render();
-    }
-
-    prev.addEventListener("click", () => goMonth(-1));
-    next.addEventListener("click", () => goMonth(1));
-    cal.querySelector(".crsx-cal-today").addEventListener("click", () => {
-      month = new Date(today.getFullYear(), today.getMonth(), 1);
-      if (month < minMonth) month = minMonth;
-      if (month > maxMonth) month = maxMonth;
-      selected = month.getMonth() === today.getMonth() && month.getFullYear() === today.getFullYear() ? today : firstEventDay(month) || month;
-      render();
-    });
-    grid.addEventListener("click", (e) => {
-      const btn = e.target.closest(".crsx-cal-day");
-      if (!btn) return;
-      const [y, m, d] = btn.dataset.date.split("-").map(Number);
-      selected = new Date(y, m - 1, d);
-      if (selected.getMonth() !== month.getMonth()) {
-        month = new Date(y, m - 1, 1);
-        renderGrid();
-      } else {
-        grid.querySelector(".sel")?.classList.remove("sel");
-        btn.classList.add("sel");
-      }
-      renderDetail();
-    });
-    cal.querySelector(".crsx-cal-views").addEventListener("click", (e) => {
-      const v = e.target.closest("button")?.dataset.view;
-      if (!v) return;
-      settings.view = v;
-      apply();
-      chrome.storage.sync.set({ view: v });
-    });
-
-    render();
-    table.parentNode.insertBefore(cal, table);
-  }
 
   // ---------- Right column: Sign in / Quick links / Need help? cards ----------
   // Everything is read from the page's own right column, which is then hidden (not removed)
@@ -531,37 +231,17 @@
       }
     });
 
-    // 3. Academic events: distinguish headline rows from indented sub-rows.
-    document.querySelectorAll("table.events-table tbody tr").forEach((tr) => {
-      const first = tr.cells[0];
-      if (!first) return;
-      if (/^[\s\u00a0]+/.test(first.textContent) && /\u00a0/.test(first.textContent.slice(0, 8))) {
-        tr.classList.add("crsx-sub");
-        // Hide (not delete) the &nbsp; indentation, so switching off restores the original look.
-        const node = [...first.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
-        const m = node && node.textContent.match(/^[\s\u00a0]+/);
-        if (m) {
-          const indent = document.createElement("span");
-          indent.className = "crsx-indent";
-          indent.textContent = m[0];
-          node.textContent = node.textContent.slice(m[0].length);
-          first.insertBefore(indent, node);
-        }
-      } else {
-        tr.classList.add("crsx-main");
-      }
+    // 3. Academic Events: hidden. The Quick links "Calendar" tile links to the official calendar.
+    const eventsHeading = [...document.querySelectorAll("h2")].find((h) => /ACADEMIC EVENTS/i.test(h.textContent));
+    // Hide the row that holds the heading and the row that holds the events table.
+    [eventsHeading, document.querySelector("table.events-table")?.parentElement].forEach((el) => {
+      el?.closest("tr")?.classList.add("crsx-hidden");
     });
 
-    // 4. Academic events calendar (sits above the table; the table stays for List view).
-    const events = document.querySelector("table.events-table");
-    if (events) {
-      try { buildCalendar(events); } catch (err) { console.warn("UPV-CRS-Redesign: calendar skipped", err); }
-    }
-
-    // 5. Right column as three cards: Sign in, Quick links, Need help?
+    // 4. Right column as three cards: Sign in, Quick links, Need help?
     try { buildSidebar(); } catch (err) { console.warn("UPV-CRS-Redesign: sidebar skipped", err); }
 
-    // 6. Nicer tab title
+    // 5. Nicer tab title
     if (/^\s*UPV CRSIS\s*$/i.test(document.title)) originalTitle = document.title;
 
     apply();
