@@ -338,82 +338,67 @@
     table.parentNode.insertBefore(cal, table);
   }
 
-  // Contact Us: rewrite the run-on sentence as labelled lines. The original text is wrapped
-  // (not deleted) and hidden only while the new look is on.
-  function reformatContact() {
-    const box = document.querySelector(".right-box .crsistext") || document.body;
-    const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-    let start = null;
-    while (walker.nextNode()) {
-      if (/For any CRSIS related concerns/i.test(walker.currentNode.nodeValue)) { start = walker.currentNode; break; }
-    }
-    if (!start) return;
-    const nodes = [];
-    let found = false;
-    for (let n = start; n; n = n.nextSibling) {
-      nodes.push(n);
-      if (n.nodeType === 1 && /Villadolid/i.test(n.textContent)) { found = true; break; }
-    }
-    if (!found) return;
-
-    const emailEl = nodes.find((n) => n.nodeType === 1 && /@/.test(n.textContent));
-    const email = emailEl ? emailEl.textContent.trim() : "crs.upvisayas@up.edu.ph";
-    const place = nodes[nodes.length - 1].textContent.trim().replace(/\.$/, "");
-
-    const parent = start.parentNode;
-    const orig = document.createElement("span");
-    orig.className = "crsx-contact-orig";
-    parent.insertBefore(orig, start);
-    nodes.forEach((n) => orig.appendChild(n));
-
-    const card = document.createElement("div");
-    card.className = "crsx-contact";
-    card.innerHTML = `
-      <p>For any CRSIS related concerns and inquiries, please contact the administrator through:</p>
-      <dl>
-        <dt>Email:</dt><dd><a href="mailto:${escHtml(email)}">${escHtml(email)}</a></dd>
-        <dt>Tel. No.:</dt><dd>(033) 2242</dd>
-      </dl>
-      <p>You may also visit the CRSIS Office at:<br><b>${escHtml(place)}</b></p>`;
-    parent.insertBefore(card, orig);
-  }
-
-  // Quick Links as a 2-column grid of icon tiles. The original links are wrapped (not deleted)
-  // and hidden only while the new look is on. Hover a tile for the full description.
+  // ---------- Right column: Sign in / Quick links / Need help? cards ----------
+  // Everything is read from the page's own right column, which is then hidden (not removed)
+  // while the new look is on, so switching off restores it.
   const ICONS = {
-    bank: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z"/>',
+    login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+    cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+    bank: '<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
-    cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
-    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    headset: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
   };
-  const svg = (name) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
-  // [match on the link's text, short label, icon]; order here is the tile order.
+  const svg = (name, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+  // [match on the page's link text, short label, icon]; order here is the tile order.
   const QUICK_LINKS = [
-    [/^OUR Website$/i, "Registrar site", "bank"],
-    [/^Academic Calendar$/i, "Academic calendar", "calendar"],
-    [/^OADRTS$/i, "Request documents", "file"],
+    [/^Academic Calendar$/i, "Calendar", "calendar"],
+    [/^OADRTS$/i, "Documents", "file"],
     [/^Downloadable Forms$/i, "Forms", "download"],
+    [/^OUR Website$/i, "Registrar", "bank"],
     [/^OUR Facebook Page$/i, "Registrar FB", "facebook"],
     [/^CRSIS Facebook Page$/i, "CRS FB", "facebook"],
   ];
+  const PHONE = "(033) 2242";
 
-  function reformatQuickLinks() {
-    const heading = [...document.querySelectorAll(".right-box h2")].find((h) => /QUICK LINKS/i.test(h.textContent));
-    if (!heading) return;
-    const parent = heading.parentNode;
-    const anchors = [...parent.querySelectorAll(":scope > a")].filter((a) => heading.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
-    if (!anchors.length) return;
+  function readQuickLinks(box) {
+    const heading = [...box.querySelectorAll("h2")].find((h) => /QUICK LINKS/i.test(h.textContent));
+    if (!heading) return [];
+    return [...box.querySelectorAll("a")]
+      .filter((a) => heading.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)
+      .map((a) => {
+        let desc = "";
+        for (let n = a.nextSibling; n && n.nodeType === 3; n = n.nextSibling) desc += n.nodeValue;
+        return { href: a.href, text: clean(a.textContent), desc: clean(desc) };
+      });
+  }
 
-    const links = anchors.map((a) => {
-      const text = clean(a.textContent);
-      let desc = "";
-      for (let n = a.nextSibling; n && n.nodeType === 3; n = n.nextSibling) desc += n.nodeValue;
-      return { href: a.href, text, desc: clean(desc) };
-    });
+  function readContact(box) {
+    const bolds = [...box.querySelectorAll("b")].map((b) => clean(b.textContent));
+    const email = bolds.find((t) => /^[^\s@]+@[^\s@]+$/.test(t)) || "crs.upvisayas@up.edu.ph";
+    const office = (bolds.find((t) => /Hall|Bldg/i.test(t)) || "Villadolid Hall (Old Admin Bldg.), UP Visayas, Miagao, Iloilo").replace(/\.$/, "");
+    // "Villadolid Hall (Old Admin Bldg.), UP Visayas, Miagao, Iloilo" -> building / town on two lines
+    const cut = office.indexOf("), ") >= 0 ? office.indexOf("), ") + 1 : office.indexOf(",");
+    const [line1, line2] = cut > 0 ? [office.slice(0, cut), office.slice(cut + 1).trim()] : [office, ""];
+    return { email, line1, line2 };
+  }
 
+  function buildSidebar() {
+    const right = document.querySelector(".right-box");
+    if (!right) return;
+    const panel = right.querySelector(".login-panel");
+    const loginHref = (cls) => panel?.querySelector(`a.login-btn.${cls}`)?.getAttribute("href");
+    const student = loginHref("student");
+    const others = [["Faculty", loginHref("faculty")], ["Admin", loginHref("staff")]].filter(([, h]) => h);
+
+    const links = readQuickLinks(right);
     const tiles = [];
     const used = new Set();
     for (const [re, label, icon] of QUICK_LINKS) {
@@ -426,24 +411,38 @@
       if (/privacy/i.test(l.text)) { privacy = l; continue; }
       tiles.push({ ...l, label: l.text, icon: "link" }); // anything new the registrar adds later
     }
+    const contact = readContact(right);
 
-    // Wrap everything from the first link to the end of the block.
-    const orig = document.createElement("span");
-    orig.className = "crsx-ql-orig";
-    let start = anchors[0];
-    // Take the <br> spacing just above the first link too.
-    while (start.previousSibling && (start.previousSibling.nodeName === "BR" ||
-      (start.previousSibling.nodeType === 3 && !start.previousSibling.nodeValue.trim()))) start = start.previousSibling;
-    parent.insertBefore(orig, start);
-    while (orig.nextSibling) orig.appendChild(orig.nextSibling);
+    const card = (icon, title, body, extra = "") =>
+      `<section class="crsx-card">
+        <h2 class="crsx-card-title">${svg(icon)}<span>${title}</span></h2>${extra}${body}
+      </section>`;
 
-    const grid = document.createElement("div");
-    grid.className = "crsx-ql";
-    grid.innerHTML = tiles.map((t) => `
-      <a class="crsx-ql-tile" href="${escHtml(t.href)}" target="_blank" rel="noopener" title="${escHtml(t.desc || t.text)}">
-        ${svg(t.icon)}<span>${escHtml(t.label)}</span>
-      </a>`).join("");
-    parent.insertBefore(grid, orig);
+    const signIn = student ? card("login", "Sign in to CRS", `
+      <a class="crsx-signin-main" href="${escHtml(student)}">${svg("cap")}<span>Student login</span></a>
+      ${others.length ? `<p class="crsx-signin-alt">${others
+        .map(([label, h]) => `<a href="${escHtml(h)}">${label}</a>`)
+        .join('<span aria-hidden="true">&middot;</span>')}</p>` : ""}`,
+      `<p class="crsx-card-sub">Use your UP Mail account</p>`) : "";
+
+    const quick = tiles.length ? card("link", "Quick links", `
+      <div class="crsx-ql">${tiles.map((t) => `
+        <a class="crsx-ql-tile" href="${escHtml(t.href)}" target="_blank" rel="noopener" title="${escHtml(t.desc || t.text)}">
+          ${svg(t.icon, 16)}<span>${escHtml(t.label)}</span>
+        </a>`).join("")}
+      </div>`) : "";
+
+    const help = card("headset", "Need help?", `
+      <ul class="crsx-help">
+        <li>${svg("mail", 16)}<a href="mailto:${escHtml(contact.email)}">${escHtml(contact.email)}</a></li>
+        <li>${svg("phone", 16)}<span>${PHONE}</span></li>
+        <li>${svg("pin", 16)}<span>${escHtml(contact.line1)}${contact.line2 ? `<small>${escHtml(contact.line2)}</small>` : ""}</span></li>
+      </ul>`);
+
+    const side = document.createElement("div");
+    side.className = "crsx-side";
+    side.innerHTML = signIn + quick + help;
+    right.prepend(side);
 
     // The privacy notice moves to the footer, next to the CRS "Privacy" link.
     const footerPrivacy = document.querySelector('a[href="privacy.jsp"]');
@@ -453,28 +452,6 @@
       extra.innerHTML = ` &nbsp;|&nbsp; <a class="menubarseagreen" href="${escHtml(privacy.href)}" target="_blank" rel="noopener" title="${escHtml(privacy.desc)}">${escHtml(privacy.text)}</a>`;
       footerPrivacy.after(extra);
     }
-  }
-
-  // Sign in: one main Student button, with Faculty and Admin as small links underneath.
-  // The original three buttons are hidden (not removed) while the new look is on.
-  function reformatSignIn() {
-    const panel = document.querySelector(".login-panel");
-    if (!panel) return;
-    const href = (cls) => panel.querySelector(`a.login-btn.${cls}`)?.getAttribute("href");
-    const student = href("student");
-    if (!student) return;
-    const others = [["Faculty", href("faculty")], ["Admin", href("staff")]].filter(([, h]) => h);
-
-    const card = document.createElement("div");
-    card.className = "crsx-signin";
-    card.innerHTML = `
-      <h2 class="crsx-signin-title">Sign in to CRS</h2>
-      <p class="crsx-signin-sub">Use your UP Mail account</p>
-      <a class="crsx-signin-main" href="${escHtml(student)}">${svg("cap")}<span>Student login</span></a>
-      ${others.length ? `<p class="crsx-signin-alt">${others
-        .map(([label, h]) => `<a href="${escHtml(h)}">${label}</a>`)
-        .join('<span aria-hidden="true">&middot;</span>')}</p>` : ""}`;
-    panel.before(card);
   }
 
   // ---------- DOM enhancements (all reversible: they only add classes/elements) ----------
@@ -537,16 +514,10 @@
       try { buildCalendar(events); } catch (err) { console.warn("UPV-CRS-Redesign: calendar skipped", err); }
     }
 
-    // 5. Contact Us as labelled lines.
-    try { reformatContact(); } catch (err) { console.warn("UPV-CRS-Redesign: contact skipped", err); }
+    // 5. Right column as three cards: Sign in, Quick links, Need help?
+    try { buildSidebar(); } catch (err) { console.warn("UPV-CRS-Redesign: sidebar skipped", err); }
 
-    // 6. Quick Links as icon tiles.
-    try { reformatQuickLinks(); } catch (err) { console.warn("UPV-CRS-Redesign: quick links skipped", err); }
-
-    // 7. Sign-in card: Student first, Faculty / Admin as links.
-    try { reformatSignIn(); } catch (err) { console.warn("UPV-CRS-Redesign: sign-in skipped", err); }
-
-    // 8. Nicer tab title
+    // 6. Nicer tab title
     if (/^\s*UPV CRSIS\s*$/i.test(document.title)) originalTitle = document.title;
 
     apply();

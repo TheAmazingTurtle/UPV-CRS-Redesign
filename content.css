@@ -435,40 +435,35 @@ html.crsx .crsx-cal-empty b { color: var(--text); }
   html.crsx .crsx-cal-title { min-width: 0; font-size: 15px; }
 }
 
-/* ---------- Contact Us (labelled lines) ---------- */
-.crsx-contact { display: none; }
-html.crsx .crsx-contact { display: block; }
-html.crsx .crsx-contact-orig { display: none; }
-html.crsx .crsx-contact p { margin: 0 0 10px !important; }
-html.crsx .crsx-contact dl {
-  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 12px; padding: 10px 12px;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-}
-html.crsx .crsx-contact dt { margin: 0; color: var(--muted); }
-html.crsx .crsx-contact dd { margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+/* ---------- Right column: Sign in / Quick links / Need help? ---------- */
+/* The site's original right column stays in the page but is hidden while the new look is on. */
+.crsx-side, .crsx-only { display: none; }
+html.crsx .right-box > :not(.crsx-side) { display: none !important; }
+html.crsx .crsx-side { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+html.crsx .crsx-only { display: inline; }
 
-/* ---------- Sign-in card ---------- */
-/* The site's original three buttons stay in the page but are hidden while the new look is on. */
-.crsx-signin { display: none; }
-html.crsx .right-box-header { padding: 0 !important; margin: 0 0 20px !important; background: transparent !important; }
-html.crsx .login-panel { display: none !important; }
-html.crsx .crsx-signin {
-  display: block;
-  text-align: left;
-  padding: 20px;
+html.crsx .crsx-card {
+  padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-html.crsx .right-box h2.crsx-signin-title {
-  margin: 0 !important; font-size: 17px !important; font-weight: 700 !important;
+html.crsx .right-box h2.crsx-card-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 14px !important;
+  font-size: 16.5px !important; font-weight: 700 !important;
   letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important;
 }
-html.crsx .crsx-signin-sub { margin: 2px 0 16px !important; font-size: 13.5px !important; font-weight: 400 !important; color: var(--muted) !important; }
+html.crsx .crsx-card-title svg { color: var(--maroon); flex: none; }
+html.crsx[data-crsx-theme="dark"] .crsx-card-title svg { color: var(--link); }
+html.crsx .right-box h2.crsx-card-title:has(+ .crsx-card-sub) { margin-bottom: 2px !important; }
+html.crsx .crsx-card-sub { margin: 0 0 14px !important; font-size: 13.5px !important; font-weight: 400 !important; color: var(--muted) !important; }
+
+/* Sign in */
 html.crsx a.crsx-signin-main {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  height: 46px; border-radius: 10px;
+  height: 44px; border-radius: 10px;
   background: var(--maroon); color: #fff !important;
   font-size: 15.5px !important; font-weight: 600 !important;
   text-decoration: none !important; transition: filter .12s ease;
@@ -477,51 +472,32 @@ html.crsx a.crsx-signin-main:hover { filter: brightness(1.15); text-decoration: 
 html.crsx a.crsx-signin-main:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 html.crsx .crsx-signin-alt {
   display: flex; justify-content: center; align-items: center; gap: 10px;
-  margin: 14px 0 0 !important; font-size: 14px !important; color: var(--muted) !important;
+  margin: 12px 0 0 !important; font-size: 14px !important; color: var(--muted) !important;
 }
 html.crsx .crsx-signin-alt a { font-weight: 600; }
 
-/* ---------- Contact / Quick links card ---------- */
-html.crsx .right-box > table {
-  width: 100% !important;
-  background: var(--surface) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow);
-  border-collapse: separate !important;
-  overflow: hidden;
-}
-html.crsx .right-box > table td { padding: 0 !important; }
-html.crsx .right-box .crsistext {
-  display: block !important;
-  padding: 18px 20px !important;
-  font-size: 13.5px !important;
-  line-height: 1.6 !important;
-  color: var(--muted) !important;
-}
-html.crsx .right-box .crsistext h2 { margin-top: 6px !important; }
-html.crsx .right-box .crsistext p { margin: 6px 0 14px !important; }
-html.crsx .right-box .crsistext b,
-html.crsx .right-box .crsistext strong { color: var(--text) !important; }
-html.crsx .right-box .crsistext a,
-html.crsx .right-box [class^="menubar"] { font-size: inherit !important; font-weight: 600 !important; }
-
-/* ---------- Quick Links (icon tiles) ---------- */
-.crsx-ql, .crsx-only { display: none; }
-html.crsx .crsx-ql { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
-html.crsx .crsx-only { display: inline; }
-html.crsx .crsx-ql-orig { display: none; }
+/* Quick links: compact two-column tiles, icon beside the label */
+html.crsx .crsx-ql { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 html.crsx a.crsx-ql-tile {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-  min-height: 72px; padding: 12px; box-sizing: border-box;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
-  color: var(--text) !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.3;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; min-width: 0;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text) !important; font-size: 14px !important; font-weight: 500 !important; line-height: 1.3;
   text-decoration: none !important; transition: border-color .12s, background .12s;
 }
+html.crsx a.crsx-ql-tile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.crsx a.crsx-ql-tile svg { color: var(--maroon); flex: none; }
 html.crsx[data-crsx-theme="dark"] a.crsx-ql-tile svg { color: var(--link); }
 html.crsx a.crsx-ql-tile:hover { border-color: var(--maroon); background: var(--maroon-50); text-decoration: none !important; }
 html.crsx a.crsx-ql-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Need help? */
+html.crsx .crsx-help { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+html.crsx .crsx-help li { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; font-size: 14px; color: var(--text); }
+html.crsx .crsx-help li svg { color: var(--muted); flex: none; margin-top: 2px; }
+html.crsx .crsx-help li a { overflow-wrap: anywhere; }
+html.crsx .crsx-help li span { display: flex; flex-direction: column; }
+html.crsx .crsx-help li small { font-size: 13px; color: var(--muted); }
 
 /* ---------- Footer ---------- */
 html.crsx #footer_shadow {
