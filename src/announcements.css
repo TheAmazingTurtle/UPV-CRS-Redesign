@@ -1,0 +1,53 @@
+/* Announcements: a plain list (bullet icon, date, maroon title, text). */
+
+html.crsx table.announcement,
+html.crsx table.announcement > tbody { display: block !important; width: 100% !important; }
+
+html.crsx table.announcement > tbody > tr {
+  display: flex !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+html.crsx table.announcement > tbody > tr > td { display: block !important; padding: 0 !important; }
+html.crsx table.announcement > tbody > tr > td[colspan] { width: 100% !important; }
+html.crsx table.announcement > tbody > tr > td[colspan] h2 { margin-top: 8px !important; }
+
+/* Each announcement: bullet icon + date, title and text. A plain list, no cards. */
+html.crsx table.announcement > tbody > tr.crsx-item { gap: 14px; margin: 0 !important; }
+html.crsx table.announcement > tbody > tr.crsx-item > td:first-child {
+  flex: none; width: 28px !important; padding-top: 4px !important; text-align: center;
+}
+html.crsx table.announcement > tbody > tr.crsx-item > td:first-child i {
+  margin: 0 !important; font-size: 22px !important; color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] table.announcement > tbody > tr.crsx-item > td:first-child i { color: var(--gold) !important; }
+html.crsx table.announcement > tbody > tr.crsx-item > td:last-child { flex: 1; min-width: 0; width: auto !important; }
+
+/* date */
+html.crsx .labelleftbrown7B {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .labelleftbrown7B { color: #f3b3b4 !important; }
+
+/* title */
+html.crsx .labelleftmaroon10B {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .labelleftmaroon10B { color: var(--link) !important; }
+
+/* highlighted dates in the body */
+html.crsx .labelcentergreen8B { font-weight: 700 !important; color: var(--green) !important; }
+html.crsx[data-crsx-theme="dark"] .labelcentergreen8B { color: #7fd3a5 !important; }
+
+html.crsx table.announcement td.labelleftblack8B { color: var(--text) !important; }
+html.crsx table.announcement p { margin: 8px 0 !important; }
+html.crsx table.announcement hr { margin: 8px 0 12px !important; }
+
+/* Hidden rows inside this table (empty spacers, Academic Events): needs this extra
+   selector to beat the row layout rule above (table.announcement > tbody > tr). */
+html.crsx table.announcement > tbody > tr.crsx-hidden { display: none !important; }

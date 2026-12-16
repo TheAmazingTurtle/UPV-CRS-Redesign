@@ -1,0 +1,15 @@
+/* "Sign in to CRS" card: one Student button, Faculty / Admin as links. */
+html.crsx a.crsx-signin-main {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: 44px; border-radius: 10px;
+  background: var(--maroon); color: #fff !important;
+  font-size: 15.5px !important; font-weight: 600 !important;
+  text-decoration: none !important; transition: filter .12s ease;
+}
+html.crsx a.crsx-signin-main:hover { filter: brightness(1.15); text-decoration: none !important; }
+html.crsx a.crsx-signin-main:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+html.crsx .crsx-signin-alt {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  margin: 12px 0 0 !important; font-size: 14px !important; color: var(--muted) !important;
+}
+html.crsx .crsx-signin-alt a { font-weight: 600; }

@@ -26,9 +26,27 @@ and it does not read, store, or send any data.
   Login and inner pages (e.g. `/student/login.jsp`, `/student/studentMenu.jsp`, `/faculty/login.jsp`) and every other site are left alone.
 
 ## Files
-- `content.css`: all styling, scoped under `html.crsx`, so switching it off restores the original page
-- `content.js`: adds the dark-mode button, marks announcement rows, builds the right-column cards, hides Academic Events, handles theme
+Each part of the page the extension changes has its own file(s) in `src/`. Parts it leaves alone have none.
+
+| Part | Script | Styles |
+|---|---|---|
+| Core: page check, on/off + theme, shared helpers | `core.js` (loaded first) | `base.css`: colours, dark theme, fonts, page layout |
+| Header: original banner, dark-mode button, tab title | `header.js` | `header.css` |
+| Announcements | `announcements.js` | `announcements.css` |
+| Academic Events (hidden) | `academic-events.js` | none |
+| Right column: card container, hides the original column | `right-column.js` | `right-column.css` |
+| Sign in card | `sign-in.js` | `sign-in.css` |
+| Quick links card (+ UP Privacy Notice moved to the footer) | `quick-links.js` | `quick-links.css` |
+| Need help? card (contact) | `contact.js` | `contact.css` |
+| Footer | none | `footer.css` |
+| Runs every feature once the page loads | `run.js` (loaded last) | none |
+
+The scripts share one object, `CRSX`, set up by `core.js`. Each feature file registers itself with
+`CRSX.feature(name, fn)`, and `run.js` runs them in the order `manifest.json` lists them.
+To add a feature, create its file(s) in `src/` and add them to `manifest.json` before `run.js`.
+All styles are scoped under `html.crsx`, so switching the extension off restores the original page.
+
 - `popup.html` / `popup.js`: on/off and theme settings
 
 ## Notes
-- If the CRS markup changes, check the selectors in `content.css` / `content.js`.
+- If the CRS markup changes, check the selectors in the matching file in `src/`.

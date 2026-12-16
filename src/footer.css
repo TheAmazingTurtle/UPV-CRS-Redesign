@@ -1,0 +1,16 @@
+/* Footer: white strip, muted text, maroon links. */
+html.crsx #footer_shadow {
+  width: 100% !important;
+  background: var(--surface) !important;
+  border-top: 1px solid var(--border) !important;
+  margin-top: 0 !important;
+}
+html.crsx #footer_shadow td {
+  padding: 22px 24px !important;
+  text-align: center !important;
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  background: transparent !important;
+}
+html.crsx #footer_shadow * { font-size: 12.5px !important; color: var(--muted) !important; background: transparent !important; }
+html.crsx #footer_shadow a { color: var(--link) !important; font-weight: 600; }

@@ -1,0 +1,18 @@
+/* Quick links: compact two-column tiles, icon beside the label. */
+html.crsx .crsx-ql { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html.crsx a.crsx-ql-tile {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; min-width: 0;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+  color: var(--text) !important; font-size: 14px !important; font-weight: 500 !important; line-height: 1.3;
+  text-decoration: none !important; transition: border-color .12s, background .12s;
+}
+html.crsx a.crsx-ql-tile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.crsx a.crsx-ql-tile svg { color: var(--maroon); flex: none; }
+html.crsx[data-crsx-theme="dark"] a.crsx-ql-tile svg { color: var(--link); }
+html.crsx a.crsx-ql-tile:hover { border-color: var(--maroon); background: var(--maroon-50); text-decoration: none !important; }
+html.crsx a.crsx-ql-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* The UP Privacy Notice link that quick-links.js moves into the footer. */
+.crsx-only { display: none; }
+html.crsx .crsx-only { display: inline; }

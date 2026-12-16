@@ -1,0 +1,164 @@
+/* =========================================================
+   UPV-CRS-Redesign: base styles, loaded before every feature's CSS.
+   Everything is scoped under html.crsx, so turning the extension
+   off (removing the class) restores the original page instantly.
+   ========================================================= */
+
+html.crsx {
+  --maroon: #7b1113;
+  --maroon-600: #8f1a1d;
+  --maroon-50: #fbf1f1;
+  --green: #014421;
+  --green-50: #eef6f1;
+  --gold: #f3aa2c;
+  --gold-50: #fef7ea;
+
+  --bg: #f4f2ef;
+  --surface: #ffffff;
+  --surface-2: #faf9f7;
+  --text: #1f1d1b;
+  --muted: #6b6560;
+  --border: #e6e1db;
+  --link: var(--maroon);
+  --shadow: 0 1px 2px rgba(30, 20, 10, .05), 0 4px 16px rgba(30, 20, 10, .06);
+  --radius: 14px;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+html.crsx[data-crsx-theme="dark"] {
+  --bg: #141212;
+  --surface: #1d1a1a;
+  --surface-2: #242020;
+  --text: #ece7e3;
+  --muted: #a39b95;
+  --border: #322c2b;
+  --link: #f08a8c;
+  --maroon-50: #2a1819;
+  --green-50: #15241c;
+  --gold-50: #2a2216;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+html.crsx,
+html.crsx body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font) !important;
+  margin: 0 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.crsx body,
+html.crsx body td,
+html.crsx body th,
+html.crsx body span,
+html.crsx body p,
+html.crsx body div,
+html.crsx body font,
+html.crsx body li {
+  font-family: var(--font) !important;
+}
+
+html.crsx body font { color: inherit; }
+
+html.crsx a { color: var(--link) !important; text-decoration: none !important; }
+html.crsx a:hover { text-decoration: underline !important; }
+html.crsx a u { text-decoration: none !important; }
+
+html.crsx hr {
+  border: 0 !important;
+  height: 1px !important;
+  background: var(--border) !important;
+  color: var(--border) !important;
+  margin: 10px 0 16px !important;
+}
+
+/* The page is wrapped in <center>; neutralise it. */
+html.crsx body > center { display: block; text-align: left; }
+
+/* Rows that content scripts mark as hidden (see also announcements.css). */
+html.crsx .crsx-hidden { display: none !important; }
+
+/* ---------- Main layout ---------- */
+html.crsx table.crsistable {
+  width: 100% !important;
+  margin: 0 !important;
+  border-collapse: collapse !important;
+}
+html.crsx table.crsistable > tbody > tr:not(.crsx-banner) > td { padding: 0 !important; background: transparent !important; }
+
+html.crsx .responsive-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 24px !important;
+  padding: 28px 24px 40px !important;
+  align-items: flex-start !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 1200px !important; /* the banner is full width; the content stays centred */
+  margin: 0 auto !important;
+}
+html.crsx .left-box {
+  flex: 1 1 560px !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html.crsx .right-box {
+  flex: 0 1 360px !important;
+  width: auto !important;
+  min-width: 280px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  /* Not sticky: it is taller than most screens, and sticking made Quick Links unreachable until the page ended. */
+}
+
+/* Kill the legacy font classes' sizing so text is readable */
+html.crsx [class^="label"],
+html.crsx [class*=" label"] {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: inherit !important;
+  background: transparent !important;
+}
+
+/* ---------- Section headings ---------- */
+html.crsx .left-box h2,
+html.crsx .right-box h2 {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin: 0 0 4px !important;
+  display: flex; align-items: center; gap: 10px;
+}
+html.crsx .left-box h2 i,
+html.crsx .right-box h2 i {
+  font-size: 15px !important;
+  color: var(--maroon) !important;
+}
+html.crsx[data-crsx-theme="dark"] .left-box h2 i,
+html.crsx[data-crsx-theme="dark"] .right-box h2 i { color: var(--gold) !important; }
+
+/* Card wrapper for each left-side section */
+html.crsx .left-box > table,
+html.crsx .left-box > table > tbody,
+html.crsx .left-box > table > tbody > tr,
+html.crsx .left-box > table > tbody > tr > td {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  html.crsx .right-box { flex: 1 1 100% !important; }
+  html.crsx .left-box { flex: 1 1 100% !important; }
+  html.crsx .responsive-container { padding: 18px 14px 32px !important; }
+}
