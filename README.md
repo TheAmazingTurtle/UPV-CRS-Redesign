@@ -1,7 +1,7 @@
 # UPV-CRS-Redesign
 
 A browser extension that gives the CRS home page (https://crs.upv.edu.ph/) a cleaner, modern look:
-the original UP banner, a simple announcement list, a right column of three cards (Sign in, Quick links, Need help?),
+the original UP banner, a notice that this is an unofficial redesign, a simple announcement list, a right column of three cards (Sign in, Quick links, Need help?),
 light/dark themes, and a mobile-friendly layout. The Academic Events table is hidden;
 the Quick links "Calendar" tile opens the official academic calendar instead.
 
@@ -32,6 +32,7 @@ Each part of the page the extension changes has its own file(s) in `src/`. Parts
 |---|---|---|
 | Core: page check, on/off + theme, shared helpers | `core.js` (loaded first) | `base.css`: colours, dark theme, fonts, page layout |
 | Header: original banner, dark-mode button, tab title | `header.js` | `header.css` |
+| Disclaimer: "unofficial redesign" notice under the banner | `disclaimer.js` | `disclaimer.css` |
 | Announcements | `announcements.js` | `announcements.css` |
 | Academic Events (hidden) | `academic-events.js` | none |
 | Right column: card container, hides the original column | `right-column.js` | `right-column.css` |
