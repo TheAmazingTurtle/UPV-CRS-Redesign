@@ -36,6 +36,7 @@
         "src/right-column.css",
         "src/sign-in.css",
         "src/quick-links.css",
+        "src/forms.css",
         "src/contact.css",
         "src/footer.css"
       ],
@@ -48,6 +49,7 @@
         "src/right-column.js",
         "src/sign-in.js",
         "src/quick-links.js",
+        "src/forms.js",
         "src/contact.js",
         "src/run.js"
       ],
