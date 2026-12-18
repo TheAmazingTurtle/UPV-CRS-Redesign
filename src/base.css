@@ -104,12 +104,12 @@ html.crsx .responsive-container {
   align-items: start !important;
   box-sizing: border-box;
   width: 100% !important;
-  max-width: 1360px !important; /* the banner is full width; the content stays centred */
+  max-width: none !important; /* full width, like the banner; the side columns stay fixed and the middle takes the rest */
   margin: 0 auto !important;
 }
 @media (min-width: 1180px) {
   html.crsx .responsive-container {
-    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(280px, 330px);
+    grid-template-columns: 300px minmax(0, 1fr) 330px;
     grid-template-rows: auto auto;
     grid-template-areas: "note note note" "forms main side";
   }
