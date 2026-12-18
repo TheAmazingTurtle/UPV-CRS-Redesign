@@ -128,7 +128,9 @@ html.crsx .right-box {
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
-  /* Not sticky: it is taller than most screens, and sticking made Quick Links unreachable until the page ended. */
+  /* Not sticky (the site's home.css makes it sticky): it can be taller than the screen. */
+  position: static !important;
+  top: auto !important;
 }
 .crsx-left { display: none; }
 html.crsx .crsx-left { grid-area: forms; display: flex; flex-direction: column; gap: 16px; min-width: 0; text-align: left; }
