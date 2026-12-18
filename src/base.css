@@ -109,7 +109,7 @@ html.crsx .responsive-container {
 }
 @media (min-width: 1180px) {
   html.crsx .responsive-container {
-    grid-template-columns: 300px minmax(0, 1fr) 330px;
+    grid-template-columns: 330px minmax(0, 1fr) 330px;
     grid-template-rows: auto auto;
     grid-template-areas: "note note note" "forms main side";
   }

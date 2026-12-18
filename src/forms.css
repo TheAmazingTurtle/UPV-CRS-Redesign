@@ -14,17 +14,17 @@ html.crsx .crsx-forms-search input {
 }
 html.crsx .crsx-forms-search input::placeholder { color: var(--muted); }
 
-/* Tabs: a segmented control; each tab grows from its label's width, so none gets cut off. */
+/* Tabs: a segmented control, four equal parts. */
 html.crsx .crsx-forms-tabs {
-  display: flex; flex-wrap: wrap; gap: 2px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
   margin: 0 0 8px; padding: 3px;
   border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
 }
 html.crsx .crsx-forms-tabs button {
-  flex: 1 0 auto; margin: 0; padding: 6px 4px;
+  min-width: 0; margin: 0; padding: 6px 2px;
   border: 0; border-radius: 6px; background: transparent; cursor: pointer;
   color: var(--muted); font: 600 12px var(--font) !important; line-height: 1.2;
-  white-space: nowrap;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background .12s, color .12s;
 }
 html.crsx .crsx-forms-tabs button:hover { color: var(--text); }
