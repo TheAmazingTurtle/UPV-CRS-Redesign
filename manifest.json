@@ -38,6 +38,7 @@
         "src/calendar.css",
         "src/quick-links.css",
         "src/forms.css",
+        "src/seal.css",
         "src/contact.css",
         "src/footer.css"
       ],
@@ -52,6 +53,7 @@
         "src/calendar.js",
         "src/quick-links.js",
         "src/forms.js",
+        "src/seal.js",
         "src/contact.js",
         "src/run.js"
       ],

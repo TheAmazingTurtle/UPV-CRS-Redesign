@@ -45,6 +45,7 @@ Each part of the page the extension changes has its own file(s) in `src/`. Parts
 | Sign in card | `sign-in.js` | `sign-in.css` |
 | Quick links card (+ UP Privacy Notice moved to the footer) | `quick-links.js` | `quick-links.css` |
 | Forms card (left column): the registrar's downloadable forms in four tabs, with search | `forms.js` | `forms.css` |
+| DPO/DPS seal moved from under the announcements to under the Forms card | `seal.js` | `seal.css` |
 | Need help? card (contact) | `contact.js` | `contact.css` |
 | Footer | none | `footer.css` |
 | Runs every feature once the page loads | `run.js` (loaded last) | none |

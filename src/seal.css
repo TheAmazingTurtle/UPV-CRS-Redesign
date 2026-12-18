@@ -1,0 +1,3 @@
+/* Seal: the DPO/DPS registration seal, moved under the Forms card by seal.js. */
+html.crsx .crsx-seal { display: flex; justify-content: center; padding: 4px 0; }
+html.crsx .crsx-seal img { display: block; width: 77px; height: auto; }
