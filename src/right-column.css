@@ -1,6 +1,6 @@
-/* Right column: shared card look. The site's original right column stays in the
-   page but is hidden while the new look is on. Cards: sign-in.css, quick-links.css, forms.css, contact.css. */
-/* The site's original right column stays in the page but is hidden while the new look is on. */
+/* Right column, plus the card look shared with the left (Forms) column.
+   Cards: sign-in.css, quick-links.css, contact.css (right); forms.css (left).
+   The site's original right column stays in the page but is hidden while the new look is on. */
 .crsx-side { display: none; }
 html.crsx .right-box > :not(.crsx-side) { display: none !important; }
 html.crsx .crsx-side { display: flex; flex-direction: column; gap: 16px; text-align: left; }
@@ -12,7 +12,7 @@ html.crsx .crsx-card {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-html.crsx .right-box h2.crsx-card-title {
+html.crsx .crsx-card h2.crsx-card-title {
   display: flex; align-items: center; gap: 10px;
   margin: 0 0 14px !important;
   font-size: 16.5px !important; font-weight: 700 !important;
@@ -20,5 +20,5 @@ html.crsx .right-box h2.crsx-card-title {
 }
 html.crsx .crsx-card-title svg { color: var(--maroon); flex: none; }
 html.crsx[data-crsx-theme="dark"] .crsx-card-title svg { color: var(--link); }
-html.crsx .right-box h2.crsx-card-title:has(+ .crsx-card-sub) { margin-bottom: 2px !important; }
+html.crsx .crsx-card h2.crsx-card-title:has(+ .crsx-card-sub) { margin-bottom: 2px !important; }
 html.crsx .crsx-card-sub { margin: 0 0 14px !important; font-size: 13.5px !important; font-weight: 400 !important; color: var(--muted) !important; }

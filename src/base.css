@@ -90,33 +90,48 @@ html.crsx table.crsistable {
 }
 html.crsx table.crsistable > tbody > tr:not(.crsx-banner) > td { padding: 0 !important; background: transparent !important; }
 
+/* The disclaimer (disclaimer.js) spans the top. Under it, three columns on wide screens:
+   Forms (forms.js adds .crsx-left) | announcements | sign in, quick links, help.
+   Two columns below 1180px: announcements on the left; the right column with Forms under it.
+   One column on phones. */
 html.crsx .responsive-container {
-  display: flex !important;
-  flex-wrap: wrap !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  grid-template-rows: auto auto 1fr; /* a tall announcements column stretches the last row, not the gap above Forms */
+  grid-template-areas: "note note" "main side" "main forms";
   gap: 24px !important;
   padding: 28px 24px 40px !important;
-  align-items: flex-start !important;
+  align-items: start !important;
   box-sizing: border-box;
   width: 100% !important;
-  max-width: 1200px !important; /* the banner is full width; the content stays centred */
+  max-width: 1360px !important; /* the banner is full width; the content stays centred */
   margin: 0 auto !important;
 }
+@media (min-width: 1180px) {
+  html.crsx .responsive-container {
+    grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(280px, 330px);
+    grid-template-rows: auto auto;
+    grid-template-areas: "note note note" "forms main side";
+  }
+}
 html.crsx .left-box {
-  flex: 1 1 560px !important;
+  grid-area: main;
   min-width: 0 !important;
   width: auto !important;
   padding: 0 !important;
   margin: 0 !important;
 }
 html.crsx .right-box {
-  flex: 0 1 360px !important;
+  grid-area: side;
+  min-width: 0 !important;
   width: auto !important;
-  min-width: 280px !important;
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
   /* Not sticky: it is taller than most screens, and sticking made Quick Links unreachable until the page ended. */
 }
+.crsx-left { display: none; }
+html.crsx .crsx-left { grid-area: forms; display: flex; flex-direction: column; gap: 16px; min-width: 0; text-align: left; }
 
 /* Kill the legacy font classes' sizing so text is readable */
 html.crsx [class^="label"],
@@ -158,7 +173,6 @@ html.crsx .left-box > table > tbody > tr > td {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 900px) {
-  html.crsx .right-box { flex: 1 1 100% !important; }
-  html.crsx .left-box { flex: 1 1 100% !important; }
+  html.crsx .responsive-container { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "note" "side" "main" "forms"; } /* sign in first, as the site does on phones */
   html.crsx .responsive-container { padding: 18px 14px 32px !important; }
 }

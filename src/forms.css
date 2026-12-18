@@ -40,6 +40,10 @@ html.crsx .crsx-forms-list {
   max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
   scrollbar-width: thin; scrollbar-color: var(--border) transparent;
 }
+/* In the three-column layout the card has a column to itself, so the list can be taller. */
+@media (min-width: 1180px) {
+  html.crsx .crsx-forms-list { max-height: min(560px, calc(100vh - 260px)); }
+}
 html.crsx .crsx-forms-list li { margin: 0; padding: 0; }
 html.crsx .crsx-forms-list a {
   display: flex; align-items: flex-start; gap: 9px;

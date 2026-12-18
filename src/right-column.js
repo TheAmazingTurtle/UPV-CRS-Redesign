@@ -1,5 +1,5 @@
 // Right column: a container for the cards, prepended to the site's right column (whose own
-// content right-column.css hides). sign-in.js, quick-links.js, forms.js and contact.js each add one card,
+// content right-column.css hides). sign-in.js, quick-links.js and contact.js each add one card,
 // in that order. They read their data from the site's original content, never from the cards.
 (() => {
   const C = globalThis.CRSX;
@@ -14,9 +14,9 @@
         <h2 class="crsx-card-title">${C.svg(icon)}<span>${title}</span></h2>${extra}${body}
       </section>`;
 
-  /** Append a card's HTML to the column (no-op if the page has no right column). */
-  C.addCard = (html) => {
-    if (C.side && html) C.side.insertAdjacentHTML("beforeend", html);
+  /** Append a card's HTML to a column (default: the right one); no-op if the column is missing. */
+  C.addCard = (html, column = C.side) => {
+    if (column && html) column.insertAdjacentHTML("beforeend", html);
   };
 
   /** The site's original right-column elements (everything except our cards). */

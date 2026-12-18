@@ -1,4 +1,4 @@
-// Forms card: the registrar's downloadable forms, grouped in tabs (Undergraduate, Graduate,
+// Forms card, alone in a new left column (base.css places it): the registrar's downloadable forms, grouped in tabs (Undergraduate, Graduate,
 // Online Process, OUR Forms) with a search box that looks through every group.
 // The list is copied from the registrar's "Downloadable Forms" Google Doc (one tab per group);
 // the card's "All forms" link opens that doc (the link quick-links.js no longer shows as a tile).
@@ -104,7 +104,11 @@
       group ? `<small>${esc(group)}</small>` : ""}</span></a></li>`;
 
   C.feature("forms", () => {
-    if (!C.side) return;
+    const left = document.querySelector(".left-box");
+    if (!left || !left.parentElement) return;
+    const column = document.createElement("div");
+    column.className = "crsx-left";
+    left.before(column);
     const tabs = GROUPS.map(([label, full, tab], i) =>
       `<button type="button" role="tab" id="crsx-forms-tab-${i}" aria-controls="crsx-forms-list" aria-selected="${i === 0}" title="${esc(full)}" data-i="${i}">${esc(label)}</button>`).join("");
 
@@ -114,9 +118,9 @@
       </label>
       <div class="crsx-forms-tabs" role="tablist" aria-label="Form groups">${tabs}</div>
       <ul class="crsx-forms-list" id="crsx-forms-list" role="tabpanel" aria-labelledby="crsx-forms-tab-0"></ul>
-      <a class="crsx-forms-all" href="${DOC}?tab=t.0" target="_blank" rel="noopener">${C.svg("external", 14)}<span>All forms (Google Doc)</span></a>`));
+      <a class="crsx-forms-all" href="${DOC}?tab=t.0" target="_blank" rel="noopener">${C.svg("external", 14)}<span>All forms (Google Doc)</span></a>`), column);
 
-    const card = C.side.lastElementChild;
+    const card = column.lastElementChild;
     card.classList.add("crsx-forms");
     const input = card.querySelector("input");
     const tabBar = card.querySelector(".crsx-forms-tabs");
