@@ -1,5 +1,5 @@
 // Right column: a container for the cards, prepended to the site's right column (whose own
-// content right-column.css hides). sign-in.js, quick-links.js and contact.js each add one card,
+// content right-column.css hides). sign-in.js, calendar.js, quick-links.js and contact.js each add one card,
 // in that order. They read their data from the site's original content, never from the cards.
 (() => {
   const C = globalThis.CRSX;

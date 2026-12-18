@@ -1,6 +1,7 @@
 // Quick links card: the site's quick links as compact tiles with an icon and a short label
 // (hover a tile for the original description). The UP Privacy Notice moves to the footer;
-// Downloadable Forms is left out, since forms.js shows the forms in a card of their own.
+// Downloadable Forms is left out, since forms.js shows the forms in a card of their own, and so is
+// Academic Calendar while calendar.js shows its calendar card (which links to it).
 (() => {
   const C = globalThis.CRSX;
   if (!C) return;
@@ -42,7 +43,10 @@
     const used = new Set();
     for (const [re, label, icon] of QUICK_LINKS) {
       const l = links.find((x) => re.test(x.text));
-      if (l) { tiles.push({ ...l, label, icon }); used.add(l); }
+      if (!l) continue;
+      used.add(l);
+      if (icon === "calendar" && C.calendarShown) continue; // the calendar card (calendar.js) has it
+      tiles.push({ ...l, label, icon });
     }
     let privacy = null;
     for (const l of links) {

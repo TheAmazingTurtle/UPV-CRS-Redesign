@@ -1,9 +1,9 @@
 # UPV-CRS-Redesign
 
 A browser extension that gives the CRS home page (https://crs.upv.edu.ph/) a cleaner, modern look:
-the original UP banner, a notice that this is an unofficial redesign, three columns (a Forms card on the left, a simple announcement list in the middle, and Sign in, Quick links and Need help? cards on the right),
+the original UP banner, a notice that this is an unofficial redesign, three columns (a Forms card on the left, a simple announcement list in the middle, and Sign in, Academic calendar, Quick links and Need help? cards on the right),
 light/dark themes, and a mobile-friendly layout. The Academic Events table is hidden;
-the Quick links "Calendar" tile opens the official academic calendar instead.
+its dates feed a mini calendar that opens a full calendar (Calendar or List view).
 
 It only restyles the page in your own browser. It changes nothing on the server,
 and it does not read, store, or send any data.
@@ -22,6 +22,11 @@ and it does not read, store, or send any data.
 ## Use
 - Click the extension icon to switch the new look on/off and pick Auto / Light / Dark.
 - The round ☾ / ☀ button in the bottom-right corner also toggles dark mode.
+- Click the mini calendar (or its expand button) to open the full academic calendar. Switch between
+  **Calendar** and **List**; your choice is remembered. Arrow keys move between days.
+- The calendar reads the dates from the page's Academic Events table. The page leaves out the year
+  ("Mon, 10 Aug"), so it is taken from the "AY 2026-2027" in the event names: Aug–Dec fall in the
+  first year, Jan–Jul in the second. A year written on a date (e.g. "07 Jan 2027") wins.
 - The extension runs only on the CRS home page: `https://crs.upv.edu.ph/` and `https://crs.upv.edu.ph/index.jsp`.
   Login and inner pages (e.g. `/student/login.jsp`, `/student/studentMenu.jsp`, `/faculty/login.jsp`) and every other site are left alone.
 
@@ -35,6 +40,7 @@ Each part of the page the extension changes has its own file(s) in `src/`. Parts
 | Disclaimer: "unofficial redesign" notice under the banner | `disclaimer.js` | `disclaimer.css` |
 | Announcements | `announcements.js` | `announcements.css` |
 | Academic Events (hidden) | `academic-events.js` | none |
+| Academic calendar card + modal (Calendar / List), from the Academic Events table | `calendar.js` | `calendar.css` |
 | Right column: card container, hides the original column; shared card look | `right-column.js` | `right-column.css` |
 | Sign in card | `sign-in.js` | `sign-in.css` |
 | Quick links card (+ UP Privacy Notice moved to the footer) | `quick-links.js` | `quick-links.css` |

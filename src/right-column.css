@@ -1,5 +1,5 @@
 /* Right column, plus the card look shared with the left (Forms) column.
-   Cards: sign-in.css, quick-links.css, contact.css (right); forms.css (left).
+   Cards: sign-in.css, calendar.css, quick-links.css, contact.css (right); forms.css (left).
    The site's original right column stays in the page but is hidden while the new look is on. */
 .crsx-side { display: none; }
 html.crsx .right-box > :not(.crsx-side) { display: none !important; }

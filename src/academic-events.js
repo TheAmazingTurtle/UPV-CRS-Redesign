@@ -1,4 +1,4 @@
-// Academic Events: hidden. The Quick links "Calendar" tile opens the official academic calendar.
+// Academic Events: the table is hidden; calendar.js reads it for the calendar card and modal.
 (() => {
   const C = globalThis.CRSX;
   if (!C) return;

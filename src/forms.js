@@ -137,7 +137,7 @@
         const hits = GROUPS.flatMap(([, full, , forms]) => forms
           .filter(([name]) => words.every((w) => `${name} ${full}`.toLowerCase().includes(w)))
           .map((f) => item(f, full)));
-        list.innerHTML = hits.join("") || `<li class="crsx-forms-none">No forms match “${esc(input.value.trim())}”.</li>`;
+        list.innerHTML = hits.join("") || `<li class="crsx-forms-none">No forms match \u201c${esc(input.value.trim())}\u201d.</li>`;
       } else {
         const [, , tab, forms] = GROUPS[active];
         list.innerHTML = forms.map((f) => item(f)).join("");
