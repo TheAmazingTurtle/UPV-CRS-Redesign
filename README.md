@@ -56,6 +56,7 @@ To add a feature, create its file(s) in `src/` and add them to `manifest.json` b
 All styles are scoped under `html.crsx`, so switching the extension off restores the original page.
 
 - `popup.html` / `popup.js`: on/off and theme settings
+- `icons/`: extension icons. `icon.svg` is the source for the 32, 48 and 128px PNGs; `icon-16.svg` is a separate pixel-fitted drawing for 16px
 
 ## Notes
 - If the CRS markup changes, check the selectors in the matching file in `src/`.
